@@ -1,5 +1,7 @@
 # 词爪 WordClaw
 
+**[Android APK](https://github.com/WZ211206/wordclaw/raw/refs/heads/main/dist/WordClaw.apk)** · **[Windows 安装程序](https://github.com/WZ211206/wordclaw/raw/refs/heads/main/dist/WordClaw-Setup.exe)** · [校验值](dist/SHA256SUMS.txt)
+
 把六级单词做成一台抓娃娃机。每局 5 个词，选对就抓走一只，最后拼出单词还能解锁皇冠款。
 
 **[下载项目 ZIP](https://github.com/WZ211206/wordclaw/archive/refs/heads/main.zip)** · 解压后用浏览器打开 `index.html`。无需登录、安装依赖或配置 API 密钥。
@@ -45,3 +47,17 @@ vivid 生动的
 - 音标数据来自 [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT)，采用 MIT 许可。
 
 原始许可与数据版本见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)，也已嵌入游戏「玩法说明」中。再分发时请保留相应声明。
+
+## 安装与校验
+
+- Android 9 及以上，建议更新系统 WebView。安装 APK 时请确认来源和文件摘要。应用未声明网络权限。
+- Windows 10 / 11 使用当前用户安装。打开桌面快捷方式，由 Edge 应用窗口或默认浏览器运行本地页面。安装程序未使用商业代码签名。也可解压项目，用浏览器打开 index.html。
+- iPhone / iPad 和 Mac 支持安装为 Web App。通过 HTTPS 在 Safari 中访问项目首页，选「分享 → 添加到主屏幕」或 Mac 上的「文件 → 添加到程序坞」。首次从图标打开时请联网，让页面完成离线缓存。仅预览 GitHub 源码或打开下载的 HTML 无法安装为 Web App。
+- 数据保存在当前应用或浏览器。独立安装、换浏览器或删除应用后存档可能不互通。服务工作线程只缓存本项目页面和图标。
+- 已做浏览器交互、APK 签名和文件校验，尚未用 Android、iOS、Windows 真机验证安装。
+
+### 自己打包
+
+安卓构建需要 JDK 17 或 21、Android SDK 35、Build Tools 35.0.0 和 Python 3。设置 ANDROID_HOME，使用自己保存在仓库外的 PKCS12 密钥库和单独的密码文件，密钥与密钥库密码相同。运行 `KEYSTORE=/path/key.p12 PASS_FILE=/path/password.txt bash build.sh`。也可通过 ECJ_JAR 指定 Eclipse Java 编译器。自行签名无法直接覆盖不同签名的安装包。
+
+Windows 安装程序使用 NSIS 3 编译，运行 `makensis windows/setup.nsi`。安装包放在 dist 目录。重新发布前请更新 sw.js 的 version，并对 APK 和 EXE 重新生成 SHA256SUMS.txt。
