@@ -60,3 +60,7 @@ vivid 生动的
 安卓构建需要 JDK 17 或 21、Android SDK 35、Build Tools 35.0.0 和 Python 3。设置 ANDROID_HOME，使用自己保存在仓库外的 PKCS12 密钥库和单独的密码文件，密钥与密钥库密码相同。运行 `KEYSTORE=/path/key.p12 PASS_FILE=/path/password.txt bash build.sh`。也可通过 ECJ_JAR 指定 Eclipse Java 编译器。自行签名无法直接覆盖不同签名的安装包。
 
 Windows 安装程序使用 NSIS 3 编译，运行 `makensis windows/setup.nsi`。安装包放在 dist 目录。重新发布前请对 APK 和 EXE 重新生成 SHA256SUMS.txt。
+
+## 在 Windows 上校验下载
+
+在下载目录打开 PowerShell，运行 `Get-FileHash .\WordClaw-Setup.exe -Algorithm SHA256`，将显示的摘要与 [SHA256SUMS.txt](dist/SHA256SUMS.txt) 中同名文件的值逐位对照。如果不一致，请先停止安装，重新从本仓库下载。
